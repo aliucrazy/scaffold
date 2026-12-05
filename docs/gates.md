@@ -44,11 +44,11 @@
 
 迁移/cutover 场景的通用模式，防漏路由、防旧实现残留：
 
-- 后端：路由清单基线比对 + 零遗留运行时扫描。glomio_studio 实例：check_cutover.py 实测 107/107 路由覆盖、0 残留。
+- 后端：路由清单基线比对 + 零遗留运行时扫描（check_cutover 模式：全路由覆盖、0 残留才放行）。
 - 前端：check-routes-baseline 模式——从 router 提取路由清单与基线比对，缺失 = FAIL、新增 = WARN（提示先改基线），`--update` 更新基线；挂进 CI 或 build 前置。
 
 ## 首次克隆后必装 hook
 
-- **husky 项目（vue/taro）**：husky v9 把 core.hooksPath 指向 `.husky/_`，不往 .git/hooks 复制文件；接线依赖 `npm install` 跑 prepare。**新 clone 用 --ignore-scripts 或换包管理器会永久断线**（swim_mini_app 曾因此断线数月）。模板必须修此坑：README 强制首次 `npm install`，CI 用 `npm ci`。
+- **husky 项目（vue/taro）**：husky v9 把 core.hooksPath 指向 `.husky/_`，不往 .git/hooks 复制文件；接线依赖 `npm install` 跑 prepare。**新 clone 用 --ignore-scripts 或换包管理器会永久断线**。模板必须修此坑：README 强制首次 `npm install`，CI 用 `npm ci`。
 - **pre-commit 项目（flask/h5）**：首次克隆后执行 `pre-commit install`。
 - 模板 README/AGENTS 必须写明首次安装姿势，新 clone 后按说明装 hook。
